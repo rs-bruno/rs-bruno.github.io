@@ -1,34 +1,81 @@
-<!DOCTYPE HTML>
-<html lang="es-UY">
+<!DOCTYPE html>
+<html lang="es">
 <head>
-	<title>Pedro Recale Estilista</title>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="Keywords" content="Pedro, Recalde, Estilista, Peluquería, Salón, Peinados, Cortes, Pelo, Capacitación, Belleza">
-	<link rel="icon" href="rsc/favicon.ico" type="image/x-icon">
-	<link rel="stylesheet" href="rsc/estilo.css">
-	<link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Cinzel Decorative'>
-	<script src="https://kit.fontawesome.com/e25efd41b7.js" crossorigin="anonymous"></script>
-	
-	<!-- Control de menú e imagenes-->
-	<script src="rsc/controles.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rs-bruno · proyectos</title>
+<meta name="description" content="Proyectos de rs-bruno publicados con GitHub Pages.">
+<meta property="og:title" content="rs-bruno · proyectos">
+<meta property="og:description" content="Proyectos de rs-bruno publicados con GitHub Pages.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#efe7dc;--panel:#fbf6ef;--ink:#1e1714;--mute:#6f6056;--line:#d9cdbf;--acc:#8a2d1c}
+@media(prefers-color-scheme:dark){:root{--bg:#15100d;--panel:#1f1713;--ink:#f1e7da;--mute:#a8968a;--line:#3a2c24;--acc:#e0704f}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<ul id="barranav">
-	<li id="menuBtn" onclick="menuBtn()"><i class='fas fa-bars' style='font-size:0.5cm;'></i></li>
-	<div id="contIcos">
-		<li class="inlineBlockLi"><a class="icono" href="https://www.facebook.com/pedro.recaldecorrea"><i class='fab fa-facebook-square' style='font-size:0.5cm'></i></a></li>
-		<li class="inlineBlockLi"><a class="icono" href="https://www.instagram.com/pedrorecaldeestilisa/"><i class='fab fa-instagram' style='font-size:0.5cm'></i></a></li>
-	</div>
-	<div id="contElems">
-		<li><a id="selected" href="index.html">Inicio</a></li>
-		<li><a href="salon.html">Salón</a></li>
-		<li><a href="escuela.html">Escuela</a></li>
-		<li><a href="contacto.html">Contacto</a></li>
-	</div>
-</ul>
-<div class="contenedorPortada">
-	<div class="portada"></div>
-	<img class="logo" src="rsc/img/LogoPelu.png">
-</div>
+
+<style>
+header{max-width:960px;margin:0 auto;padding:clamp(40px,8vw,88px) clamp(16px,4vw,32px) 24px}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.02;margin:0 0 10px}
+header p{margin:0;color:var(--mute);font-size:19px;max-width:52ch}
+.ruler{display:block;width:100%;height:46px;margin-top:28px;color:var(--ink)}
+</style>
+<header>
+  <h1>rs-bruno</h1>
+  <p>Proyectos que publico con GitHub Pages.</p>
+  <svg class="ruler" aria-hidden="true"></svg>
+</header>
+
+<style>
+main{max-width:960px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 48px}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+#list li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:6px}
+#list h2{margin:0;font-size:24px;line-height:1.15}
+#list h2 a{text-decoration:none}
+#list h2 a:hover,#list h2 a:focus-visible{color:var(--acc);text-decoration:underline}
+#list p{margin:0;color:var(--mute);max-width:68ch}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.links a{color:var(--acc)}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+</style>
+<main>
+  <ul id="list"></ul>
+</main>
+
+<style>
+footer{max-width:960px;margin:0 auto;padding:0 clamp(16px,4vw,32px) 40px;color:var(--mute);font-size:15px}
+</style>
+<footer>Código en <a href="https://github.com/rs-bruno">github.com/rs-bruno</a>.</footer>
+
+<script>
+{
+/* Para sumar un proyecto, agregá un renglón a esta lista. */
+const PROYECTOS=[
+  {nombre:'Cinta de afinación',ruta:'cinta-de-afinacion/',repo:'cinta-de-afinacion',
+   texto:'Afinador para practicar violín: la nota que suena se desliza sobre una cinta continua de semitonos y décimas de semitono, con rastro, modo escala y resumen por grado.'},
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('list').innerHTML=PROYECTOS.map(p=>`<li>
+  <h2><a href="${esc(p.ruta)}">${esc(p.nombre)}</a></h2>
+  <p>${esc(p.texto)}</p>
+  <div class="links"><a href="${esc(p.ruta)}">Abrir</a><a href="https://github.com/rs-bruno/${esc(p.repo)}">Código</a></div>
+</li>`).join('');
+
+/* una regla de semitonos y décimas, como guiño a la cinta */
+const svg=document.querySelector('.ruler');
+const draw=()=>{const w=svg.clientWidth,step=Math.max(60,Math.min(110,w/9));let s='';
+  for(let x=0,k=0;x<=w;x+=step/10,k++){const big=k%10===0,mid=k%5===0,h=big?46:mid?26:14;s+=`<rect x="${x.toFixed(1)}" y="${46-h}" width="${big?2:1}" height="${h}" fill="currentColor" opacity="${big?0.85:mid?0.55:0.3}"/>`}
+  svg.setAttribute('viewBox',`0 0 ${w} 46`);svg.innerHTML=s};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
 </html>
